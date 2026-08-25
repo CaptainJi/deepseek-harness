@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/feature/2026-08-13-shared-modal-product-onboarding.md
-2026-08-13-shared-modal-product-onboarding.md: 771b6675ea170c5001fca7c880f6c246e19fe7f1
-2026-08-13-shared-modal-product-onboarding.zh.md: ebbcb73344b531e90a6d27641f25fa9961d572ac
+2026-08-13-shared-modal-product-onboarding.md: e92d447c02069c56ead3f3364afa02919cb8e2f6
+2026-08-13-shared-modal-product-onboarding.zh.md: 8693b8d4552b83d8abc7e0c257d473e7f5b2b651

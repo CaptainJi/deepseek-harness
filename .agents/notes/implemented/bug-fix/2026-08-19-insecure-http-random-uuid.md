@@ -22,4 +22,4 @@ English | [中文](2026-08-19-insecure-http-random-uuid.zh.md)
 
 ## Consequences
 
-LAN HTTP can load the provider directory and browse workspaces. Privileged Host methods remain loopback-only; this change does not add authentication. Operators still must treat an unauthenticated `0.0.0.0` bind as a trusted-network exposure.
+LAN HTTP can load the provider directory, browse workspaces, and call the configuration plane from a `trustedHosts` authority ([trusted-host configuration plane](../architecture/2026-08-25-trusted-host-configuration-plane.md)). Host-desktop open actions and `llm.discoverModels` remain loopback-only; this change does not add authentication. Operators still must treat an unauthenticated `0.0.0.0` bind as a trusted-network exposure.

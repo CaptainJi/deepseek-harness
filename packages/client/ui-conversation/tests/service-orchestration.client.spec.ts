@@ -115,6 +115,27 @@ describe('ConversationController', () => {
     await b.runtime.dispose()
   })
 
+  it('mints draft attachment ids from getRandomValues when randomUUID is absent', async () => {
+    const b = await bench()
+    const created = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:preview')
+    vi.stubGlobal('crypto', {
+      getRandomValues(bytes: Uint8Array) {
+        bytes.fill(0x11)
+        return bytes
+      },
+    })
+    try {
+      const [attachment] = b.root.createDraftImages([
+        new File([new Uint8Array(4)], 'a.png', { type: 'image/png' }),
+      ])
+      expect(attachment?.id).toBe('11111111-1111-4111-9111-111111111111')
+    } finally {
+      created.mockRestore()
+      vi.unstubAllGlobals()
+    }
+    await b.runtime.dispose()
+  })
+
   it('invalidates pending historical image loads when the rendered session is released', async () => {
     const read = Promise.withResolvers<Awaited<ReturnType<SessionFace['readAttachment']>>>()
     const b = await bench(() => read.promise)

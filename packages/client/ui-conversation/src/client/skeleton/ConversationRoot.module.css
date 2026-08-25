@@ -363,3 +363,32 @@
 .root[data-phase='settling'] .composerSeat {
   visibility: hidden;
 }
+
+/* Narrow viewports (phones): the header crams breadcrumbs, actions, and
+   utilities onto one line. Tighten the wide desktop side padding and utility
+   separation, and pull the tab strip's 36px rhythm in so every tab stays
+   reachable inside the collapsed-sidebar column. */
+@media (max-width: 767px) {
+  .header {
+    padding: 8px 12px 0 12px;
+  }
+
+  .headerUtilities {
+    margin-left: 8px;
+  }
+
+  .tabs {
+    gap: 20px;
+    padding-left: 4px;
+  }
+
+  /* Hero workspace row: workspace chip + agent-preset chip would together
+     overflow the centered hero card on a phone, so drop the desktop
+     left-inset and let the two chips wrap onto their own lines. */
+  .heroWorkspaceRow {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-left: 0;
+    row-gap: 6px;
+  }
+}

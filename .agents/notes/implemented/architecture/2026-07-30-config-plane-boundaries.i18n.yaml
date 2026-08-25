@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-07-30-config-plane-boundaries.md
-2026-07-30-config-plane-boundaries.md: aab0d7a80c2732b33637ec721a9ab7c1b50fce3f
-2026-07-30-config-plane-boundaries.zh.md: fb069e6dd9f276c7cc0069695b388ef37a081ab4
+2026-07-30-config-plane-boundaries.md: 8b9737a8a196313d7d412225087a8d449f7b2e3c
+2026-07-30-config-plane-boundaries.zh.md: 2b9da2fb37309abf41d68597318e216e0c0d698c

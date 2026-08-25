@@ -58,11 +58,30 @@ export interface IConversation {
   loadOlder(): Promise<void>
 }
 
+/**
+ * Mint an RFC 4122 version-4 id for a browser-only draft attachment.
+ *
+ * `crypto.randomUUID` exists only in a secure context (HTTPS, localhost, or
+ * loopback); a phone reaching the harness over LAN HTTP is not secure, so the
+ * call would throw `randomUUID is not a function`. Fall back to
+ * `crypto.getRandomValues`, which insecure origins still provide.
+ * @returns a v4 UUID string.
+ */
+function draftAttachmentId(): DraftAttachmentId {
+  const native = globalThis.crypto.randomUUID
+  if (typeof native === 'function') return native.call(globalThis.crypto) as DraftAttachmentId
+  const bytes = globalThis.crypto.getRandomValues(new Uint8Array(16))
+  bytes[6] = (bytes[6] & 0x0f) | 0x40
+  bytes[8] = (bytes[8] & 0x3f) | 0x80
+  const hex = Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('')
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}` as DraftAttachmentId
+}
+
 /** Create one browser-only draft descriptor; only its id enters input state. */
 function browserDraftAttachment(file: File): ComposerAttachment {
   return {
     kind: 'image',
-    id: crypto.randomUUID() as DraftAttachmentId,
+    id: draftAttachmentId(),
     previewUrl: URL.createObjectURL(file),
     file,
   }

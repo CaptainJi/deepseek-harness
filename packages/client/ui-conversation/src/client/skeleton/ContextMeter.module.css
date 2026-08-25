@@ -55,6 +55,18 @@
   cursor: default;
 }
 
+/* Narrow viewports: the trigger sits near the right edge of the composer card
+   (the trailing group right-aligns), so a 264px right-anchored panel would
+   overflow the viewport. Anchor to the trigger's left side instead and let
+   it shrink to fit the card. */
+@media (max-width: 767px) {
+  .panel {
+    right: auto;
+    left: 0;
+    width: min(264px, calc(100vw - 32px));
+  }
+}
+
 .header {
   display: flex;
   align-items: center;

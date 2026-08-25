@@ -402,8 +402,27 @@ describe('SettingsScopeBinder.bind', () => {
     expect(describeCall).toHaveBeenCalledTimes(3)
   })
 
-  it('binds a remote browser in memory mode without starting a settings read', async () => {
-    const describeCall = vi.fn()
+  it('binds a trusted remote browser in host mode and starts a settings read', async () => {
+    const describeCall = vi.fn(async () => ({
+      rpcId: 'scope-describe' as never,
+      result: {
+        ok: true as const,
+        value: {
+          writable: true,
+          hasDocument: false,
+          namespaces: [{
+            ns: 'ui-test',
+            schema: { type: 'object', properties: {} },
+            value: {},
+            base: {},
+            user: {},
+            applies: 'live' as const,
+            secrets: [],
+            revision: 0,
+          }],
+        },
+      },
+    }))
     const ctx = new Context()
     ctx.provide('connection', {
       api: { settings: { describe: describeCall } },
@@ -419,8 +438,8 @@ describe('SettingsScopeBinder.bind', () => {
       },
     })
     await fiber.await()
-    expect(scope.getSnapshot()).toMatchObject({ status: 'unavailable', mode: 'memory', writable: false })
+    await vi.waitFor(() => { expect(describeCall).toHaveBeenCalled() })
+    expect(scope.getSnapshot()).toMatchObject({ mode: 'host', status: 'ready', writable: true })
     await fiber.dispose()
-    expect(describeCall).not.toHaveBeenCalled()
   })
 })

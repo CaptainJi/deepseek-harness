@@ -259,3 +259,23 @@
   flex: 0 0 auto;
   color: var(--dsw-alias-label-tertiary);
 }
+
+/* Narrow composer: the trigger drops its effort suffix so the model name
+   keeps the row's remaining width instead of crowding the send control, and
+   caps its width so the context ring and send button beside it always have
+   a clean seat. The two-level menu still shows and edits the effort. The
+   container is the composer toolbar row (InputBar `.row`, an anonymous
+   inline-size container) — the same cut PermissionSelect uses to collapse
+   chip labels. */
+@container (max-width: 460px) {
+  /* The card width at ≤460px leaves room for model ≈80px + send (34) + an
+     8px gap on phones as narrow as 360px (108px would still overlap the
+     send button). The two-level menu still shows and edits the effort. */
+  .trigger {
+    max-width: 80px;
+  }
+
+  .triggerEffort {
+    display: none;
+  }
+}

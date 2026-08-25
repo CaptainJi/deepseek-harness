@@ -22,4 +22,4 @@ Status: implemented
 
 ## 影响
 
-局域网 HTTP 可以加载提供方目录并浏览工作区。特权 Host 方法仍仅限回环；本次改动不增加认证。操作者仍须把未认证的 `0.0.0.0` 绑定视为对可信网络的暴露。
+局域网 HTTP 可以加载提供方目录、浏览工作区，并由 `trustedHosts` 权威调用配置面（[trusted-host 配置面](../architecture/2026-08-25-trusted-host-configuration-plane.zh.md)）。主机桌面打开操作与 `llm.discoverModels` 仍仅限回环；本次改动不增加认证。操作者仍须把未认证的 `0.0.0.0` 绑定视为对可信网络的暴露。

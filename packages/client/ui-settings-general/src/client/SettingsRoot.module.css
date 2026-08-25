@@ -224,3 +224,62 @@
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* Narrow viewports: the desktop two-column layout (188px nav rail + content)
+   collapses the content column to ~150px on a phone, which crams every
+   settings row. Stack the columns vertically: the nav becomes a horizontal
+   scrollable tab strip pinned to the top, and the content fills the panel
+   underneath. Panel keeps its rounded corners and a height bound to the
+   viewport with extra room. */
+@media (max-width: 767px) {
+  .overlay {
+    align-items: flex-end;
+    justify-content: stretch;
+  }
+
+  .panel {
+    flex-direction: column;
+    width: 100%;
+    height: calc(100vh - 16px);
+    max-width: none;
+    border-radius: 20px 20px 0 0;
+  }
+
+  .nav {
+    flex: none;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 4px;
+    width: auto;
+    padding: 8px 12px;
+    /* Wrap owns vertical rhythm so no horizontal scrollbar appears even when
+       the section list grows; touch users scroll the body, not the nav. */
+    border-bottom: 1px solid var(--dsw-alias-border-l2);
+  }
+
+  .navTitle {
+    display: none;
+  }
+
+  .navList {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .navCell {
+    flex: none;
+    height: 32px;
+    padding: 0 12px;
+    gap: 6px;
+  }
+
+  .header {
+    height: 44px;
+    padding: 12px 12px 6px;
+  }
+
+  .options {
+    padding: 0 16px 16px;
+  }
+}

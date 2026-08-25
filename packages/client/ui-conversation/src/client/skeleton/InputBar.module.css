@@ -312,6 +312,9 @@
    controls. */
 .tools {
   gap: 16px;
+  /* Keep the left group at its natural size: the trailing group absorbs a
+     narrow-row squeeze through the model trigger's truncating label. */
+  flex: 0 0 auto;
 }
 
 .modes {
@@ -319,7 +322,12 @@
 }
 
 .trailing {
-  flex: none;
+  /* Grows into the row's spare width and right-aligns its controls (the
+     visual twin of space-between when there is room); when the composer card
+     runs out of width this is the group that shrinks, and the model trigger
+     inside is the elastic item that truncates instead of overflowing. */
+  flex: 1 1 auto;
+  justify-content: flex-end;
   gap: 12px;
 }
 
@@ -342,6 +350,42 @@
 }
 
 .add:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Hidden native file picker driving the attach-image button: zero-area, never
+   focusable, and never visible. Kept inline (rather than created on demand)
+   so the click() call has a stable node across re-renders. */
+.fileInput {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Attach-image button: same 28px circle as `.add`, but a flat surface so the
+   image glyph reads as a lighter secondary control alongside the commands
+   pill. The 14px outline icon matches IconPlusOutline16's weight on `.add`. */
+.attach {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  cursor: pointer;
+}
+
+.attach:hover:not(:disabled) {
+  background: var(--dsw-alias-interactive-bg-hover);
+}
+
+.attach:disabled {
   opacity: 0.5;
   cursor: default;
 }
@@ -473,4 +517,24 @@
   background: rgba(216, 97, 97, 0.2);
   text-decoration: line-through;
   opacity: 0.7;
+}
+
+/* Narrow composer toolbar: the row's desktop rhythm (16/12 gaps) wastes the
+   few pixels a phone leaves after the sidebar rail, so tighten the control
+   gaps to one 6/8px rhythm (tools tighter than the trailing pair so the
+   attach + access + plan + model + context + send chain stays in one line).
+   The container is `.row` (anonymous inline-size container) — the same cut
+   PermissionSelect uses to collapse chip labels. */
+@container (max-width: 460px) {
+  .tools {
+    gap: 6px;
+  }
+
+  .modes {
+    gap: 8px;
+  }
+
+  .trailing {
+    gap: 8px;
+  }
 }

@@ -1,0 +1,6 @@
+# Bilingual-pair consistency record (docs/i18n/README.md): the git blob hash of each
+# side as of the last confirmed-consistent state. Both languages carry equal authority;
+# after editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-08-25-trusted-host-configuration-plane.md
+2026-08-25-trusted-host-configuration-plane.md: eb96561c717de4a3f138c06c50f0bac2da6d4c5a
+2026-08-25-trusted-host-configuration-plane.zh.md: 27bd661c7581332de7aa20b17c79f803a7ee3bdf

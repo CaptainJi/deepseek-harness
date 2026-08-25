@@ -104,6 +104,9 @@ export function InputBar({
   }, [promptError, showToast, t, imageLimits])
   const inputRef = useRef<HTMLTextAreaElement | null>(null)
   const cardRef = useRef<HTMLDivElement | null>(null)
+  // Hidden file picker driving the attach-image button: opened by a button
+  // click and re-pickable for the same path (reset value before open).
+  const fileInputRef = useRef<HTMLInputElement | null>(null)
   const dragDepthRef = useRef(0)
   const scrollRef = useRef<HTMLDivElement | null>(null)
   const mirrorRef = useRef<HTMLDivElement | null>(null)
@@ -464,6 +467,24 @@ export function InputBar({
     if (rejected !== null) showToast(rejected)
   }, [addImages, attachments, imageLimits, showToast, t])
 
+  // Pick-files entry points: the button opens the native file picker; the
+  // hidden <input type="file"> onChange funnels the chosen files through the
+  // same intake path drag/drop and paste use. Resetting value before each
+  // open lets the same file be re-picked without the input swallowing the
+  // change event.
+  const onAttachClick = useCallback((): void => {
+    const el = fileInputRef.current
+    if (el === null) return
+    el.value = ''
+    el.click()
+  }, [])
+  const onFilesPicked = useCallback((event: ChangeEvent<HTMLInputElement>): void => {
+    const files = event.target.files
+    if (files === null || files.length === 0) return
+    intakeImages(Array.from(files))
+    event.target.value = ''
+  }, [intakeImages])
+
   // Whole-page file-drop intake (DeepSeek Chat behavior): the listeners live
   // on the document so a drop anywhere over the window adds images, not only
   // over the composer card. Safe as document-level state: the composer-bar
@@ -690,6 +711,18 @@ export function InputBar({
         onClick={workspaceTrigger ? onRequestWorkspace : undefined}
         onPointerDown={workspaceTrigger ? (e) => { e.stopPropagation() } : undefined}
       >
+        {/* Hidden file picker driving the attach-image button; opened on the
+           button click, never styled (zero-area, pointer-events disabled). */}
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept="image/*"
+          multiple
+          className={css.fileInput}
+          tabIndex={-1}
+          aria-hidden
+          onChange={onFilesPicked}
+        />
         {overlay !== undefined && <div className={css.overlayAnchor}>{overlay}</div>}
         {accessory !== undefined && <div className={css.accessory}>{accessory}</div>}
         {railItems.length > 0 && (
@@ -759,6 +792,26 @@ export function InputBar({
                 onClick={onToggleCommandMenu}
               >
                 <IconPlusOutline16 size={14} />
+              </button>
+            </Tooltip>
+            {/* Attach-image button: opens the native file picker behind
+               `<input type="file">` above and routes the chosen files through
+               the same intake path as drag-drop and paste. Disabled on the
+               same gate the drop overlay uses. */}
+            <Tooltip label={t('input.attachImage')} side="top" delayMs={500}>
+              <button
+                type="button"
+                className={css.attach}
+                aria-label={t('input.attachImage')}
+                disabled={!canAcceptDrop}
+                onMouseDown={keepFocus}
+                onClick={onAttachClick}
+              >
+                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2" />
+                  <circle cx="5.5" cy="6.5" r="1.25" />
+                  <path d="M2 11.5l3-2.5 2.5 2 2-1.5 4.5 4" />
+                </svg>
               </button>
             </Tooltip>
             <div className={css.modes}>
