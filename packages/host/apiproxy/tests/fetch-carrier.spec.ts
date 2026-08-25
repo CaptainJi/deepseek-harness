@@ -802,4 +802,28 @@ describe('resolveBase', () => {
       delete globalWithLocation.location
     }
   })
+
+  it('mints rpc ids without crypto.randomUUID', async () => {
+    vi.stubGlobal('crypto', {
+      getRandomValues(bytes: Uint8Array) {
+        bytes.fill(0x22)
+        return bytes
+      },
+    })
+    try {
+      class Probe extends AbstractApiClient {
+        lastMinted = ''
+        protected async doFetch(_input: URL, init?: RequestInit): Promise<Response> {
+          const body = JSON.parse(String(init?.body)) as { rpcId: string }
+          this.lastMinted = body.rpcId
+          return Response.json({ type: 'server-response', rpcId: body.rpcId, result: { ok: true, value: { items: [] } } })
+        }
+      }
+      const probe = new Probe()
+      await probe.sessions.list({})
+      expect(probe.lastMinted).toBe('22222222-2222-4222-a222-222222222222')
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
 })
